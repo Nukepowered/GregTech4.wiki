@@ -17,9 +17,10 @@ For now CT integration supports full recipes change, to use it you need to get f
 Full documentation of CT classes
 
 ### RecipeMaps
-| Type | Returns | Description |
-|---|----|----|
-| getRecipeMap(mapName: String) | RecipeMap | Will provide you with specified RecipeMap instance |
+#### Methods
+| Type | Description |
+|---|----|
+| getRecipeMap(mapName: String): RecipeMap | Will provide you with specified RecipeMap instance |
 
 #### Available Recipe Maps
 
@@ -121,3 +122,75 @@ val BENDING = RecipeMaps.getRecipeMap("BENDING");
 |------------------|
 | int chance       |
 | IItemStack stack |
+
+### Recipe
+#### Methods
+| Signature                     | Description                                            |
+|-------------------------------|--------------------------------------------------------|
+| getMeta(key: String): Object  | Will return recipe meta value                          |
+| getAllOutputs(): IItemStack[] | Get all possible recipe item outputs (chanced + usual) |
+
+#### Getters
+| Signature                      | Description                                  |
+|--------------------------------|----------------------------------------------|
+| int EUt                        |                                              |
+| int duration                   |                                              |
+| int startEU                    |                                              |
+| boolean shaped                 |                                              |
+| boolean fluidRecipe            | true if recipe inputs/outputs contains fluid |
+| String[] metaKeys              | All set meta keys of this recipe             |
+| Ingredient[] inputs            |                                              |
+| IItemStack[] outputs           |                                              |
+| ChancedOutput[] chancedOutputs |                                              |
+| ILiquidStack[] fluidInputs     |                                              |
+| ILiquidStack[] fluidOutputs    |                                              |
+
+## Usage examples
+### Basic Recipe add
+```zs
+val LATHE_RECIPES = RecipeMaps.getRecipeMap("LATHE") as RecipeMap;
+LATHE_RECIPES.factory()
+	.EUt(1)
+	.duration(1)
+	.input(<minecraft:dirt>)
+	.circuit(3)
+	.output(<minecraft:diamond>)
+	.buildAndRegister();
+```
+
+### Electric Blast Furnace recipe add
+```zs
+RecipeMaps.getRecipeMap("BLAST_FURNACE").factory()
+	.EUt(15)
+	.duration(60)
+	.input(<minecraft:dirt>)
+	.output(<minecraft:diamond>)
+	.withMeta("minTemp", 750)
+	.buildAndRegister();
+
+```
+
+### Fuels add
+```zs
+var factory = RecipeMaps.getRecipeMap("MAGIC_FUELS").factory() as RecipeFactory; // you can store factory in variable as well
+
+factory.EUt(7);
+factory.duration(100);
+factory.input(<minecraft:blaze_rod> * 2);
+factory.buildAndRegister();
+```
+
+### Recipe Removal
+```zs
+val BENDING = RecipeMaps.getRecipeMap("BENDING") as RecipeMap;
+var recipe = BENDING.findRecipe([<IC2:itemIngot:4>, <gregtech_addon:integrated_circuit:1>], []);
+BENDING.remove(recipe); // null safe
+```
+
+Remove all recipes
+```zs
+val LATHE_RECIPES= RecipeMaps.getRecipeMap("lathe") as RecipeMap;
+for recipe in LATHE_RECIPES.getRecipes() {
+    LATHE_RECIPES.remove(recipe);
+}
+```
