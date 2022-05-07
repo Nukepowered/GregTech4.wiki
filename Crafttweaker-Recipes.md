@@ -63,3 +63,63 @@ Information about inputs/outputs limit can bee seen in code [here](https://githu
 ```zs
 val BENDING = RecipeMaps.getRecipeMap("BENDING");
 ```
+
+#### RecipeMap
+##### Methods
+| Signature                                                       | Description                                                                       |
+|-----------------------------------------------------------------|-----------------------------------------------------------------------------------|
+| getRecipes(): Recipe[]                                          | Get all recipes of RecipeMap                                                      |
+| findRecipe(items: IItemStack[], fluids: ILiquidStack[]): Recipe | Find recipe that matches by selected items, and fluids. Recipe can be null (void) |
+| register(recipe: Recipe): boolean                               | Register recipe for this RecipeMap, will return true if registered                |
+| remove(recipe: Recipe): boolean                                 | Remove recipe from this RecipeMap, will return true if removed (Null input safe)  |
+| factory(): RecipeFactory                                        | Return RecipeFactory instance                                                     |
+
+##### Getters
+| Signature           |
+|---------------------|
+| int minInputs       |
+| int maxInputs       |
+| int minOutputs      |
+| int maxOutputs      |
+| int minFluidInputs  |
+| int maxFluidInputs  |
+| int minFluidOutputs |
+| int maxFluidOutputs |
+
+#### RecipeFactory
+##### Methods
+
+| Signature                                                   | Description                                                                                |
+|-------------------------------------------------------------|--------------------------------------------------------------------------------------------|
+| EUt(amount: int): RecipeBuilder                             | EU/t                                                                                       |
+| duration(ticks: int): RecipeBuilder                         | Duration in ticks                                                                          |
+| startEU(amount: int): RecipeBuilder                         | EU to start, will be consumed only from initial machine start (if was running, will not)   |
+| setShaped(value: boolean): RecipeBuilder                    | Shaped - it means that inputs should be in same order as in recipe                         |
+| circuit(config: int): RecipeBuilder                         | Will add integrated circuit as non consumable at recipe input with specified config number |
+| nonConsumable(item: IItemStack): RecipeBuilder              | Non consumable input                                                                       |
+| input(item: IIngredient): RecipeBuilder                     |                                                                                            |
+| inputs(items...IIngredient): RecipeBuilder                  |                                                                                            |
+| fluidInput(fluid: ILiquidStack): RecipeBuilder              |                                                                                            |
+| fluidInputs(fluids...ILiquidStack): RecipeBuilder           |                                                                                            |
+| output(item: IItemStack): RecipeBuilder                     |                                                                                            |
+| outputs(items...IItemStack): RecipeBuilder                  |                                                                                            |
+| chancedOutput(item: IItemStack, chance: int): RecipeBuilder | Chance are specified in number from [0-10000], where 75_16 means 75.16%                    |
+| fluidOutput(fluid: ILiquidStack): RecipeBuilder             |                                                                                            |
+| fluidOutputs(fluids...ILiquidStack): RecipeBuilder          |                                                                                            |
+| withMeta(key: String, value: int): RecipeBuilder            | Recipe metadata required for some machines, like ElectricBlast Furnace                     |
+| build(): Recipe                                             | Will create Recipe instance                                                                |
+| buildAndRegister(): void                                    | Will create Recipe and register it on recipe map of this builder                           |
+
+#### Ingredient
+##### Getters
+| Signature             |
+|-----------------------|
+| int count             |
+| IItemStack[] variants |
+
+#### ChancedOutput
+##### Getters
+| Signature        |
+|------------------|
+| int chance       |
+| IItemStack stack |
