@@ -1,5 +1,3 @@
-# CraftTweaker Support
-
 From version 4.16.40 we implemented CraftTweaker support (MineTweaker3)
 ## Machine Recipes
 
