@@ -25,7 +25,7 @@ Full documentation of CT classes
 
 ##### Available Recipe Maps
 
-Information about inputs/outputs limit can bee seen in code [here] in order of (minInputs, maxInputs, minOutputs, maxOutputs, minFluidInputs, maxFluidInputs, minFluidOutputs, maxFluidOutputs) (https://github.com/Nukepowered/GregTech4/blob/master/src/main/java/gregtechmod/common/recipe/RecipeMaps.java)
+Information about inputs/outputs limit can bee seen in code [here](https://github.com/Nukepowered/GregTech4/blob/master/src/main/java/gregtechmod/common/recipe/RecipeMaps.java) in order of (minInputs, maxInputs, minOutputs, maxOutputs, minFluidInputs, maxFluidInputs, minFluidOutputs, maxFluidOutputs) 
 
 | Name |
 |------|
