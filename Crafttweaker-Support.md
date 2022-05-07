@@ -1,8 +1,8 @@
 From version 4.16.40 we implemented CraftTweaker support (MineTweaker3)
-## Machine Recipes
+# Machine Recipes
 
 For now CT integration supports full recipes change, to use it you need to get familiar with GT recipe sst
-### CraftTweaker classes
+## CraftTweaker classes
 
 | Name          | Package                               | Description                                                                              |
 |---------------|---------------------------------------|------------------------------------------------------------------------------------------|
@@ -13,15 +13,15 @@ For now CT integration supports full recipes change, to use it you need to get f
 | Ingredient    | mods.gregtechmod.recipe.Ingredient    | Represents ingredient of recipe inputs (contains count and item variatns that suits)     |
 | ChancedOutput | mods.gregtechmod.recipe.ChancedOutput | Represents output that is result of chance                                               |
 
-### Classes documentation
+## Classes documentation
 Full documentation of CT classes
 
-#### RecipeMaps
+### RecipeMaps
 | Type | Returns | Description |
 |---|----|----|
 | getRecipeMap(mapName: String) | RecipeMap | Will provide you with specified RecipeMap instance |
 
-##### Available Recipe Maps
+#### Available Recipe Maps
 
 Information about inputs/outputs limit can bee seen in code [here](https://github.com/Nukepowered/GregTech4/blob/master/src/main/java/gregtechmod/common/recipe/RecipeMaps.java) in order of (minInputs, maxInputs, minOutputs, maxOutputs, minFluidInputs, maxFluidInputs, minFluidOutputs, maxFluidOutputs) 
 
@@ -57,13 +57,13 @@ Information about inputs/outputs limit can bee seen in code [here](https://githu
 | MAGIC_FUELS |
 | STEAM_FUELS |
 
-##### Example of usage
+#### Example of usage
 ```zs
 val BENDING = RecipeMaps.getRecipeMap("BENDING");
 ```
 
-#### RecipeMap
-##### Methods
+### RecipeMap
+#### Methods
 | Signature                                                       | Description                                                                       |
 |-----------------------------------------------------------------|-----------------------------------------------------------------------------------|
 | getRecipes(): Recipe[]                                          | Get all recipes of RecipeMap                                                      |
@@ -72,7 +72,7 @@ val BENDING = RecipeMaps.getRecipeMap("BENDING");
 | remove(recipe: Recipe): boolean                                 | Remove recipe from this RecipeMap, will return true if removed (Null input safe)  |
 | factory(): RecipeFactory                                        | Return RecipeFactory instance                                                     |
 
-##### Getters
+#### Getters
 | Signature           |
 |---------------------|
 | int minInputs       |
@@ -84,8 +84,8 @@ val BENDING = RecipeMaps.getRecipeMap("BENDING");
 | int minFluidOutputs |
 | int maxFluidOutputs |
 
-#### RecipeFactory
-##### Methods
+### RecipeFactory
+#### Methods
 
 | Signature                                                   | Description                                                                                |
 |-------------------------------------------------------------|--------------------------------------------------------------------------------------------|
@@ -108,15 +108,15 @@ val BENDING = RecipeMaps.getRecipeMap("BENDING");
 | build(): Recipe                                             | Will create Recipe instance                                                                |
 | buildAndRegister(): void                                    | Will create Recipe and register it on recipe map of this builder                           |
 
-#### Ingredient
-##### Getters
+### Ingredient
+#### Getters
 | Signature             |
 |-----------------------|
 | int count             |
 | IItemStack[] variants |
 
-#### ChancedOutput
-##### Getters
+### ChancedOutput
+#### Getters
 | Signature        |
 |------------------|
 | int chance       |
